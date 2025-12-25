@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>איגוד הנינגה בישראל - טופס רישום מלא</title>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --primary-blue: #1e40af;
+            --secondary-red: #dc2626;
+            --neutral-charcoal: #1f2937;
+            --white: #ffffff;
+            --error-red: #ef4444;
+            --success-green: #10b981;
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Rubik', sans-serif;
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--neutral-charcoal) 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            direction: rtl;
+            color: var(--neutral-charcoal);
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%231e40af" width="1200" height="600"/></svg>');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            opacity: 0.15;
+            z-index: -2;
+        }
+
+        .hero-section {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--neutral-charcoal) 100%);
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.5) 100%);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: var(--white);
+            max-width: 800px;
+            padding: 2rem;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin: 0;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.6);
+            letter-spacing: 1px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            font-weight: 500;
+            margin: 0;
+            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.5);
+            opacity: 0.95;
+        }
+
+        @media (max-width: 1024px) {
+            .hero-section {
+                height: 300px;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-section {
+                height: 250px;
+                margin-bottom: 1.5rem;
+            }
+
+            .hero-title {
+                font-size: 2rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+
+            .hero-content {
+                padding: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-section {
+                height: 200px;
+                margin-bottom: 1rem;
+            }
+
+            .hero-title {
+                font-size: 1.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 0.9rem;
+            }
+
+            .hero-content {
+                padding: 1rem;
+            }
+        }
+
+        .privacy-card {
+            background: linear-gradient(135deg, var(--secondary-red) 0%, #b91c1c 100%);
+            color: var(--white);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin: 2rem auto;
+            max-width: 1200px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+        .privacy-card h2 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 3px solid var(--secondary-red);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        .required::after {
+            content: ' *';
+            color: var(--secondary-red);
+            font-weight: 700;
+        }
+
+        .form-input, .form-textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-family: 'Rubik', sans-serif;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .form-input:focus, .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.1);
+        }
+
+        .form-input.error, .form-textarea.error {
+            border-color: var(--error-red);
+            background-color: rgba(239, 68, 68, 0.05);
+        }
+
+        .form-input.error:focus, .form-textarea.error:focus {
+            box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+        }
+
+        .error-message {
+            color: var(--error-red);
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+        }
+
+        .checkbox-group label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            cursor: pointer;
+            width: 18px;
+            height: 18px;
+        }
+
+        .file-upload-zone {
+            border: 3px dashed #cbd5e1;
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            background: var(--white);
+            cursor: pointer;
+            transition: border-color 0.3s, background-color 0.3s;
+        }
+
+        .file-upload-zone:hover {
+            border-color: var(--primary-blue);
+            background-color: rgba(30, 64, 175, 0.02);
+        }
+
+        .file-upload-zone.dragover {
+            border-color: var(--secondary-red);
+            background-color: rgba(220, 38, 38, 0.05);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--secondary-red) 0%, #b91c1c 100%);
+            color: var(--white);
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-weight: 700;
+            width: 100%;
+            cursor: pointer;
+            transition: 0.3s;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(220, 38, 38, 0.3);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        .btn-secondary {
+            background: #6b7280;
+            color: var(--white);
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            border: none;
+            font-size: 1rem;
+            margin-right: 1rem;
+        }
+
+        .btn-secondary:hover:not(:disabled) {
+            background: #4b5563;
+            transform: translateY(-2px);
+        }
+
+        .loading-spinner {
+            display: none;
+            width: 40px;
+            height: 40px;
+            border: 4px solid #f3f4f6;
+            border-top-color: var(--secondary-red);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .success-message {
+            display: none;
+            background: var(--success-green);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .success-message.show {
+            display: block;
+            animation: slideDown 0.5s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .progress-bar {
+            background: #e5e7eb;
+            height: 8px;
+            border-radius: 4px;
+            margin: 2rem 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, var(--primary-blue) 0%, var(--secondary-red) 100%);
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .button-container {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-start;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 640px) {
+            .glass-card {
+                padding: 1.5rem;
+            }
+
+            .button-container {
+                flex-direction: column;
+            }
+
+            .btn-secondary {
+                margin-right: 0;
+                margin-bottom: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="bg-slate-900 text-white p-6 shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto font-bold text-2xl">איגוד הנינגה בישראל</div>
+    </header>
+
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1 class="hero-title">איגוד הנינגה בישראל</h1>
+            <p class="hero-subtitle">טופס רישום מוסדות הכשרה בנינג׳וצו</p>
+        </div>
+    </section>
+
+    <main class="container mx-auto px-4 py-8 max-w-5xl">
+        <div class="privacy-card" role="alert">
+            <h2><span>🔒</span> הגנת הפרטיות שלך חשובה לנו </h2>
+            <p>
+                כל המידע הנמסר יישמר בידי האיגוד באופן חסוי ומאובטח, ולא ייעשה בו כל שימוש או העברה לצד שלישי, למעט לצורכי דיווח כנדרש על פי דין למשרד הספורט ולצורך הגשת תכנית עסקית למבטח משנה. הנתונים יוצגו באופן מצרפי, ובמידת הצורך יוצגו תחת שם המכון בלבד, וזאת אך ורק בהתאם לדרישת משרד הספורט.
+            </p>
+        </div>
+
+        <div class="progress-bar">
+            <div id="progressFill" class="progress-fill"></div>
+        </div>
+
+        <div id="successMessage" class="success-message">
+            <h2 class="text-2xl font-bold">הטופס נשלח בהצלחה! ✓</h2>
+            <p>המידע והקבצים נשמרו בתיקיית המכון שלכם.</p>
+        </div>
+
+        <form id="ninjaForm">
+            <div class="glass-card">
+                <h2 class="section-title">פרטי המכון</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="form-group">
+                        <label for="gymName" class="form-label required">שם המכון</label>
+                        <input type="text" id="gymName" name="gymName" class="form-input" placeholder="לדוגמה: נינגהישראל" required>
+                        <div class="error-message" id="error-gymName"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="ownerName" class="form-label required">שם בעל המכון</label>
+                        <input type="text" id="ownerName" name="ownerName" class="form-input" required>
+                        <div class="error-message" id="error-ownerName"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email" class="form-label required">אימייל</label>
+                        <input type="email" id="email" name="email" class="form-input" placeholder="example@domain.com" required>
+                        <div class="error-message" id="error-email"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone" class="form-label required">טלפון</label>
+                        <input type="tel" id="phone" name="phone" class="form-input" placeholder="050-1234567 או +972501234567" required>
+                        <div class="error-message" id="error-phone"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="establishmentYear" class="form-label required">שנת הקמת המכון</label>
+                        <input type="number" id="establishmentYear" name="establishmentYear" class="form-input" min="1900" placeholder="2020" required>
+                        <div class="error-message" id="error-establishmentYear"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-card">
+                <h2 class="section-title">מידע על המתקן</h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="form-group">
+                        <label class="form-label required">מתאמנים רשומים</label>
+                        <input type="number" id="registeredMembers" name="registeredMembers" class="form-input" min="0" required>
+                        <div class="error-message" id="error-registeredMembers"></div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label required">מתאמנים מקסימלי בשעה</label>
+                        <input type="number" id="maxMembersPerSession" name="maxMembersPerSession" class="form-input" min="0" required>
+                        <div class="error-message" id="error-maxMembersPerSession"></div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label required">ימי פעילות בשבוע</label>
+                        <input type="number" id="activityDaysPerWeek" name="activityDaysPerWeek" class="form-input" min="0" max="7" required>
+                        <div class="error-message" id="error-activityDaysPerWeek"></div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label required">שעות פעילות שבועיות</label>
+                        <input type="number" id="weeklyHours" name="weeklyHours" class="form-input" min="0" required>
+                        <div class="error-message" id="error-weeklyHours"></div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label required">רמות גיל</label>
+                    <div class="checkbox-group p-4 bg-white rounded-lg border">
+                        <label><input type="checkbox" name="ageLevels" value="תינוקות"> תינוקות (0-3)</label>
+                        <label><input type="checkbox" name="ageLevels" value="ילדים"> ילדים (4-12)</label>
+                        <label><input type="checkbox" name="ageLevels" value="נוער"> נוער (13-17)</label>
+                        <label><input type="checkbox" name="ageLevels" value="מבוגרים"> מבוגרים (18+)</label>
+                    </div>
+                    <div class="error-message" id="error-ageLevels"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="form-group">
+                        <label class="form-label required">שטח כולל (מ"ר)</label>
+                        <input type="number" id="totalArea" name="totalArea" class="form-input" min="0" required>
+                        <div class="error-message" id="error-totalArea"></div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label required">שטח מזרנים (מ"ר)</label>
+                        <input type="number" id="trainingArea" name="trainingArea" class="form-input" min="0" required>
+                        <div class="error-message" id="error-trainingArea"></div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label required">תיאור המתקנים</label>
+                    <textarea id="facilityDescription" name="facilityDescription" class="form-textarea h-24" placeholder="תאר את המתקנים והציוד הזמינים..." required></textarea>
+                    <div class="error-message" id="error-facilityDescription"></div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label required">פירוט אמצעי בטיחות</label>
+                    <textarea id="safetyMeasures" name="safetyMeasures" class="form-textarea h-24" placeholder="תאר את כל אמצעי הבטיחות שמיושמים..." required></textarea>
+                    <div class="error-message" id="error-safetyMeasures"></div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">ציוד בטיחות במכון</label>
+                    <textarea id="safetyEquipment" name="safetyEquipment" class="form-textarea h-24" placeholder="רשום את כל ציוד הבטיחות הקיים..."></textarea>
+                </div>
+            </div>
+
+            <div class="glass-card">
+                <h2 class="section-title">צוות ואימונים</h2>
+                <div class="form-group">
+                    <label class="form-label required">מספר מאמנים</label>
+                    <input type="number" id="numberOfTrainers" name="numberOfTrainers" class="form-input" min="0" required>
+                    <div class="error-message" id="error-numberOfTrainers"></div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">הסמכות מאמנים</label>
+                    <textarea id="trainerCertifications" name="trainerCertifications" class="form-textarea h-24" placeholder="רשום הסמכות והתעודות של המאמנים..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">ציוד בטיחות נדרש למאמנים</label>
+                    <textarea id="requiredSafetyEquipment" name="requiredSafetyEquipment" class="form-textarea h-24" placeholder="תאר את ציוד הבטיחות הנדרש למאמנים..."></textarea>
+                </div>
+            </div>
+
+            <div class="glass-card">
+                <h2 class="section-title">מסמכים</h2>
+                <p class="text-sm text-gray-600 mb-4">👆 סוגי קבצים מקובלים: JPG, PNG, PDF | גודל מקסימלי: 10MB לקובץ</p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div>
+                        <label class="form-label">רישיון עסק</label>
+                        <div class="file-upload-zone" id="businessLicenseZone" role="button" tabindex="0">
+                            <span id="txt-businessLicense">👆 בחר קובץ</span>
+                            <input type="file" id="businessLicense" class="hidden" accept=".jpg,.jpeg,.png,.pdf">
+                        </div>
+                        <div class="error-message" id="error-businessLicense"></div>
+                    </div>
+
+                    <div>
+                        <label class="form-label">ביטוח נוכחי</label>
+                        <div class="file-upload-zone" id="insuranceZone" role="button" tabindex="0">
+                            <span id="txt-insurance">👆 בחר קובץ</span>
+                            <input type="file" id="insurance" class="hidden" accept=".jpg,.jpeg,.png,.pdf">
+                        </div>
+                        <div class="error-message" id="error-insurance"></div>
+                    </div>
+
+                    <div>
+                        <label class="form-label">מסמכים חתומים</label>
+                        <div class="file-upload-zone" id="signedDocumentsZone" role="button" tabindex="0">
+                            <span id="txt-signedDocuments">👆 בחר קובץ</span>
+                            <input type="file" id="signedDocuments" class="hidden" accept=".jpg,.jpeg,.png,.pdf">
+                        </div>
+                        <div class="error-message" id="error-signedDocuments"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="loading-spinner" id="loadingSpinner"></div>
+
+            <div class="button-container">
+                <button type="reset" class="btn-secondary" id="resetBtn">אפס טופס</button>
+                <button type="submit" id="submitBtn" class="btn-primary">שלח טופס וקבצים לאיגוד הנינגה</button>
+            </div>
+        </form>
+    </main>
+
+    <script>
+        // === הגדרות ===
+        const CONFIG = {
+            // שים פה את הלינק החדש שתקבל אחרי שתעשה Deploy -> New Version
+            sheetsUrl: 'https://script.google.com/macros/s/AKfycbzyWWkl662nYVfV0CEVXO6yOW9fNyPoUaEEBrp1NqGlEn98_6ZOFVqReqaGM8E6xMV0/exec',
+            maxFileSize: 10 * 1024 * 1024,
+            allowedFileTypes: ['image/jpeg', 'image/png', 'application/pdf'],
+            allowedExtensions: ['jpg', 'jpeg', 'png', 'pdf'],
+            patterns: {
+                email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                phone: /^(?:\+972|0)[5][0-9]{8}$|^(?:\+972|0)[5][0-9]{1}-[0-9]{7}$/,
+                gymName: /^.{2,}$/
+            }
+        };
+
+        const uploadedFiles = {
+            businessLicense: null,
+            insurance: null,
+            signedDocuments: null
+        };
+
+        // === פונקציות וולידציה (נשארו זהות למקור) ===
+        function validateEmail(email) { return CONFIG.patterns.email.test(email.trim()); }
+        function validatePhone(phone) { const cleaned = phone.replace(/\s|-/g, ''); return CONFIG.patterns.phone.test(cleaned); }
+        function validateGymName(name) { return CONFIG.patterns.gymName.test(name.trim()); }
+        function validateYear(year) { const currentYear = new Date().getFullYear(); return year >= 1900 && year <= currentYear; }
+        function validateAgeLevels() { return document.querySelectorAll('input[name="ageLevels"]:checked').length > 0; }
+
+        function validateFile(file) {
+            if (!file) return { isValid: true, error: '' };
+            if (file.size > CONFIG.maxFileSize) return { isValid: false, error: `קובץ גדול מדי (${(file.size / 1024 / 1024).toFixed(1)}MB). מקסימום: 10MB` };
+            if (!CONFIG.allowedFileTypes.includes(file.type)) {
+                const ext = file.name.split('.').pop().toLowerCase();
+                if (!CONFIG.allowedExtensions.includes(ext)) return { isValid: false, error: `סוג קובץ לא מתאים. קבל: JPG, PNG, PDF` };
+            }
+            return { isValid: true, error: '' };
+        }
+
+        function clearError(fieldId) {
+            const errorElement = document.getElementById(`error-${fieldId}`);
+            if (errorElement) { errorElement.classList.remove('show'); errorElement.innerText = ''; }
+            const field = document.getElementById(fieldId);
+            if (field) field.classList.remove('error');
+        }
+
+        function showError(fieldId, message) {
+            const errorElement = document.getElementById(`error-${fieldId}`);
+            if (errorElement) { errorElement.innerText = message; errorElement.classList.add('show'); }
+            const field = document.getElementById(fieldId);
+            if (field) field.classList.add('error');
+        }
+
+        function validateForm() {
+            let isValid = true;
+            // ניקוי שגיאות קודמות
+            document.querySelectorAll('.error-message').forEach(el => { el.classList.remove('show'); el.innerText = ''; });
+            document.querySelectorAll('.form-input, .form-textarea').forEach(el => { el.classList.remove('error'); });
+
+            // בדיקות שדות
+            const fields = [
+                {id: 'gymName', validate: validateGymName, msg: 'שם מכון לא תקין'},
+                {id: 'ownerName', validate: (v) => v.length > 0, msg: 'שם בעלים חובה'},
+                {id: 'email', validate: validateEmail, msg: 'אימייל לא תקין'},
+                {id: 'phone', validate: validatePhone, msg: 'טלפון לא תקין'},
+                {id: 'establishmentYear', validate: (v) => validateYear(parseInt(v)), msg: 'שנה לא תקינה'},
+                {id: 'registeredMembers', validate: (v) => parseInt(v) >= 0, msg: 'ערך לא תקין'},
+                {id: 'maxMembersPerSession', validate: (v) => parseInt(v) >= 0, msg: 'ערך לא תקין'},
+                {id: 'activityDaysPerWeek', validate: (v) => parseInt(v) >= 0 && parseInt(v) <= 7, msg: 'ערך לא תקין'},
+                {id: 'weeklyHours', validate: (v) => parseInt(v) >= 0, msg: 'ערך לא תקין'},
+                {id: 'totalArea', validate: (v) => parseInt(v) >= 0, msg: 'ערך לא תקין'},
+                {id: 'trainingArea', validate: (v) => parseInt(v) >= 0, msg: 'ערך לא תקין'},
+                {id: 'facilityDescription', validate: (v) => v.length > 0, msg: 'חובה למלא'},
+                {id: 'safetyMeasures', validate: (v) => v.length > 0, msg: 'חובה למלא'},
+                {id: 'numberOfTrainers', validate: (v) => parseInt(v) >= 0, msg: 'ערך לא תקין'}
+            ];
+
+            fields.forEach(f => {
+                const val = document.getElementById(f.id).value.trim();
+                if (!val || !f.validate(val)) {
+                    showError(f.id, f.msg);
+                    isValid = false;
+                }
+            });
+
+            if (!validateAgeLevels()) { showError('ageLevels', 'חובה לבחור לפחות אחד'); isValid = false; }
+
+            // בדיקת קבצים
+            for (const [fileId, file] of Object.entries(uploadedFiles)) {
+                const validation = validateFile(file);
+                if (!validation.isValid) { showError(fileId, validation.error); isValid = false; }
+            }
+
+            return isValid;
+        }
+
+        // === לוגיקת Drag & Drop וקבצים (נשמר במקור) ===
+        function setupFileZone(fileId) {
+            const zone = document.getElementById(fileId + 'Zone');
+            const input = document.getElementById(fileId);
+            const textSpan = document.getElementById('txt-' + fileId);
+
+            zone.addEventListener('click', () => input.click());
+
+            input.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (file) handleFileSelect(fileId, file, textSpan, zone);
+            });
+
+            zone.addEventListener('dragover', (e) => { e.preventDefault(); zone.classList.add('dragover'); });
+            zone.addEventListener('dragleave', () => zone.classList.remove('dragover'));
+            zone.addEventListener('drop', (e) => {
+                e.preventDefault(); zone.classList.remove('dragover');
+                if (e.dataTransfer.files.length > 0) {
+                    input.files = e.dataTransfer.files; // עדכון ה-input הנסתר
+                    handleFileSelect(fileId, e.dataTransfer.files[0], textSpan, zone);
+                }
+            });
+        }
+
+        function handleFileSelect(fileId, file, textSpan, zone) {
+            const validation = validateFile(file);
+            if (validation.isValid) {
+                uploadedFiles[fileId] = file;
+                textSpan.innerText = `✓ ${file.name}`;
+                textSpan.style.color = '#10b981';
+                zone.style.borderColor = '#10b981';
+                clearError(fileId);
+                updateProgress();
+            } else {
+                textSpan.innerText = '❌ שגיאה';
+                textSpan.style.color = '#ef4444';
+                showError(fileId, validation.error);
+            }
+        }
+
+        ['businessLicense', 'insurance', 'signedDocuments'].forEach(setupFileZone);
+
+        // === עדכון Progress Bar ===
+        function updateProgress() {
+            const inputs = document.querySelectorAll('input[required], textarea[required]');
+            let filled = 0;
+            inputs.forEach(el => { if(el.value.trim()) filled++; });
+            if(document.querySelectorAll('input[name="ageLevels"]:checked').length) filled++;
+            
+            const total = inputs.length + 1;
+            const percent = (filled / total) * 100;
+            document.getElementById('progressFill').style.width = Math.min(percent, 100) + '%';
+        }
+
+        document.querySelectorAll('input, textarea').forEach(el => {
+            el.addEventListener('input', updateProgress);
+            el.addEventListener('change', updateProgress);
+        });
+
+        // === המרה ל-Base64 (החלק החדש והקריטי) ===
+        const readFileAsBase64 = (file) => {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve({
+                    name: file.name,
+                    type: file.type,
+                    data: reader.result.split(',')[1]
+                });
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        };
+
+        // === שליחת הטופס ===
+        document.getElementById('ninjaForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            if (!validateForm()) {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                return;
+            }
+
+            const submitBtn = document.getElementById('submitBtn');
+            const spinner = document.getElementById('loadingSpinner');
+            
+            submitBtn.disabled = true;
+            submitBtn.innerText = 'שולח... נא להמתין';
+            spinner.style.display = 'block';
+
+            try {
+                // איסוף נתונים
+                const payload = {
+                    gymName: document.getElementById('gymName').value,
+                    ownerName: document.getElementById('ownerName').value,
+                    email: document.getElementById('email').value,
+                    phone: document.getElementById('phone').value,
+                    establishmentYear: document.getElementById('establishmentYear').value,
+                    registeredMembers: document.getElementById('registeredMembers').value,
+                    maxMembersPerSession: document.getElementById('maxMembersPerSession').value,
+                    activityDaysPerWeek: document.getElementById('activityDaysPerWeek').value,
+                    weeklyHours: document.getElementById('weeklyHours').value,
+                    totalArea: document.getElementById('totalArea').value,
+                    trainingArea: document.getElementById('trainingArea').value,
+                    facilityDescription: document.getElementById('facilityDescription').value,
+                    safetyMeasures: document.getElementById('safetyMeasures').value,
+                    safetyEquipment: document.getElementById('safetyEquipment').value,
+                    numberOfTrainers: document.getElementById('numberOfTrainers').value,
+                    trainerCertifications: document.getElementById('trainerCertifications').value,
+                    requiredSafetyEquipment: document.getElementById('requiredSafetyEquipment').value,
+                    ageLevels: Array.from(document.querySelectorAll('input[name="ageLevels"]:checked')).map(cb => cb.value).join(', ')
+                };
+
+                // המרת קבצים
+                if (uploadedFiles.businessLicense) payload.businessLicense = await readFileAsBase64(uploadedFiles.businessLicense);
+                if (uploadedFiles.insurance) payload.insurance = await readFileAsBase64(uploadedFiles.insurance);
+                if (uploadedFiles.signedDocuments) payload.signedDocuments = await readFileAsBase64(uploadedFiles.signedDocuments);
+
+                // שליחה (JSON במקום FormData)
+                await fetch(CONFIG.sheetsUrl, {
+                    method: 'POST',
+                    body: JSON.stringify(payload)
+                });
+
+                document.getElementById('ninjaForm').style.display = 'none';
+                document.getElementById('successMessage').classList.add('show');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            } catch (err) {
+                console.error(err);
+                alert("אירעה שגיאה בשליחה: " + err.message);
+                submitBtn.disabled = false;
+                submitBtn.innerText = 'שלח טופס וקבצים לאיגוד הנינגה';
+            } finally {
+                spinner.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
